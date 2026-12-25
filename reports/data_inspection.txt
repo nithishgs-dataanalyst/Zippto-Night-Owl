@@ -1,0 +1,128 @@
+ZIPTTO NIGHT OWL - DATA INSPECTION REPORT
+=======================================================
+
+FILE: cost_rider_by_hour.csv
+-------------------------------------------------------
+Rows: 24
+Columns: 2
+Exact duplicate rows: 0
+
+COLUMN DETAILS:
+hour | Type: int64 | Missing: 0
+rider_cost_per_order | Type: float64 | Missing: 0
+
+FILE: customers.csv
+-------------------------------------------------------
+Rows: 42,000
+Columns: 3
+Exact duplicate rows: 0
+
+COLUMN DETAILS:
+customer_id | Type: str | Missing: 0
+city | Type: str | Missing: 0
+signup_date | Type: str | Missing: 0
+
+FILE: experiment_assignment.csv
+-------------------------------------------------------
+Rows: 42,000
+Columns: 3
+Exact duplicate rows: 0
+
+COLUMN DETAILS:
+customer_id | Type: str | Missing: 0
+experiment_group | Type: str | Missing: 0
+assigned_at | Type: str | Missing: 0
+
+FILE: orders.csv
+-------------------------------------------------------
+Rows: 340,249
+Columns: 15
+Exact duplicate rows: 1,133
+Duplicate order IDs: 3,702
+
+COLUMN DETAILS:
+order_id | Type: str | Missing: 0
+customer_id | Type: str | Missing: 0
+store_id | Type: str | Missing: 0
+rider_id | Type: str | Missing: 0
+city | Type: str | Missing: 0
+created_at | Type: str | Missing: 0
+source_system | Type: str | Missing: 0
+status | Type: str | Missing: 0
+gmv | Type: float64 | Missing: 0
+discount | Type: float64 | Missing: 0
+delivery_fee | Type: float64 | Missing: 0
+promo_code | Type: str | Missing: 280,899
+promised_minutes | Type: int64 | Missing: 0
+delivered_minutes | Type: float64 | Missing: 18,921
+is_test | Type: bool | Missing: 0
+
+FILE: riders.csv
+-------------------------------------------------------
+Rows: 240
+Columns: 2
+Exact duplicate rows: 0
+
+COLUMN DETAILS:
+rider_id | Type: str | Missing: 0
+city | Type: str | Missing: 0
+
+FILE: stores.csv
+-------------------------------------------------------
+Rows: 28
+Columns: 3
+Exact duplicate rows: 0
+
+COLUMN DETAILS:
+store_id | Type: str | Missing: 0
+city | Type: str | Missing: 0
+night_enabled | Type: bool | Missing: 0
+
+FILE: cost_sheet.json
+-------------------------------------------------------
+{
+    "gross_margin_on_goods": 0.22,
+    "packaging_cost_per_order": 7.0,
+    "night_store_cost_per_store_per_night_inr": 2300.0,
+    "notes": "Net revenue = 22% of (GMV - discount) + delivery fee. Night store cost applies to night-enabled stores for every night (00:00-04:00 IST) since launch, spread over that store-night's orders."
+}
+
+FILE: questions.md
+-------------------------------------------------------
+# Zippto Night Owl: the 12 business questions
+
+Definitions used in every question:
+- **Night** = orders placed between 00:00 and 04:00 **IST**. Everything else is **day**.
+- **Since launch** = orders placed on or after **28 September 2026, 00:00 IST** (night delivery launched in week 9).
+- Answer on **cleaned** data: delivered orders only, duplicates, test orders and city spellings fixed, timestamps in IST. Refunds are separate negative rows linked by `order_id`.
+- Costs come from `cost_sheet.json` and `cost_rider_by_hour.csv`.
+
+Put each answer, with the query that produced it, in your answer table.
+
+1. How many **delivered orders** are there after cleaning (all 16 weeks)?
+2. What is the **net GMV** (GMV minus refunds) by city since launch? Rank the cities.
+3. What **share of orders** since launch are night orders (%)?
+4. What is the **average order value** (GMV) of night orders and of day orders since launch?
+5. What is the **on-time %** (delivered within the promised minutes) for night and for day orders since launch?
+6. What is the **contribution margin per order** for night and for day orders since launch (net revenue after discounts, minus rider cost, packaging and night store cost, including store-nights with no orders)?
+7. Which **city** has the most negative contribution margin per night order?
+8. What is the **night repeat rate**: of customers with at least one night order since launch, what % placed 2 or more?
+9. What is the **refund rate** (refunded GMV as % of GMV) for night and for day orders since launch?
+10. How many **duplicate order rows** did you remove?
+11. How many **raw rows** have timestamps stamped in UTC?
+12. Experiment: how many **night orders per assigned user** did the free-delivery group and the control group place since launch, and what is the % lift?
+
+
+FILE: README.md
+-------------------------------------------------------
+# Zippto Night Owl dataset (v1.1)
+
+India AI Open, Round 2, Data Analyst (Build).
+
+- `orders.csv`: about 340,000 raw order rows over 16 weeks (from 3 August 2026), with promo codes, delivery fees, promised and delivered minutes, refunds (negative rows, status REFUNDED) and real-world mess: duplicates, city spellings, UTC and IST timestamps mixed (`source_system`), test orders.
+- `customers.csv`, `stores.csv`, `riders.csv`: dimensions.
+- `experiment_assignment.csv`: each customer's group (`free_delivery` or `control`) for the night free-delivery experiment.
+- `cost_sheet.json`, `cost_rider_by_hour.csv`: margin, packaging, night store and rider costs.
+- `questions.md`: the 12 business questions and the definitions to use.
+
+v1.1 adds `questions.md` and this README. The data files are unchanged from v1.

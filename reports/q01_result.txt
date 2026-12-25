@@ -1,0 +1,11 @@
+QUESTION 1
+How many cleaned delivered orders are there across all 16 weeks?
+
+ANSWER: 316,981
+
+SQL:
+SELECT COUNT(*) AS cleaned_delivered_orders
+FROM delivered_orders;
+
+VALIDATION:
+Matches the cleaned delivered dataset count.
