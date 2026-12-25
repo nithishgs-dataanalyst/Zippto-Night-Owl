@@ -214,7 +214,7 @@ This represents an intention-to-treat comparison. Causal interpretation depends 
 ### Step 1: Clone the Repository
 
 ```powershell
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/nithishgs-dataanalyst/Zippto-Night-Owl.git
 cd Zippto_Night_Owl
 ```
 
